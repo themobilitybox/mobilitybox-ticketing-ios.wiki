@@ -25,53 +25,6 @@ To show a coupon in your App there is the `MobilityboxCouponView`. It renders a 
 MobilityboxCouponView(coupon: Binding<MobilityboxCoupon>){}
 ```
 
-### Example
-
-The following example showing how to create a list of Coupons in your App.
-
-#### SwiftUI
-
-```swift
-import SwiftUI
-import MobilityboxSDK
-
-struct CouponsView: View {
-    let couponIds = ["mobilitybox-coupon-abcdef1", "mobilitybox-coupon-abcdef2", "mobilitybox-coupon-abcdef3", ...]
-    @State var coupons: [MobilityboxCoupon]!
-
-    var body: some View {
-        NavigationView {
-            VStack {
-                List {
-                    ForEach($coupons, id: \.id) { coupon in
-                        VStack {
-                            MobilityboxCouponView(coupon: coupon){}
-                        }
-                        .listRowInsets(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
-                        .listRowBackground(Color.white.opacity(0.0))
-                    }
-                }
-            }
-        }.onAppear(perform: loadCoupons)
-    }
-
-    private func loadCoupons() {
-        for couponId in couponIds {
-            MobilityboxCouponCode(couponId: couponId).fetchCoupon(completion: { fetchedCoupon in
-                self.coupons.append(fetchedCoupon)
-            })
-        }
-    }
-}
-```
-
-#### UIKit
-
-```swift
-
-```
-
-
 ## Mobilitybox Identification View
 
 The `MobilityboxIdentificationView` shows a form where it asks for the minimal amount of user personal information needed in that region to get the ticket. Often there is a selection of multiple options. 
