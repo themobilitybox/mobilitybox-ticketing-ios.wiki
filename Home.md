@@ -1,0 +1,15 @@
+Welcome to the Mobilitybox Ticketing Package for iOS wiki!
+
+# Overview 
+
+The Mobilitybox SDK for iOS is a library build in SwiftUI for embedding Mobilitybox public transit tickets within your iOS applications.
+
+Order Tickets with the Mobilitybox API and receive Coupons for the individual ticket booked.
+Activate Coupons and display the ticket within your App.
+
+# Getting Started 
+
+1. Add the Mobilitybox iOS SDK via package manager or directly via GitHub Link to you iOS Project.
+2. Create and Fetch a `MobilityboxCoupon` with you `couponCode` received in the API booking process.
+3. Activate the Coupon with the help of the `MobilityboxIdentificationView`.
+4. Show the generated Ticket.
