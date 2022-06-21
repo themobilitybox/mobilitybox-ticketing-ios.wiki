@@ -1,10 +1,8 @@
-# How To Use
-
-## Mobilitybox Coupon
+# Mobilitybox Coupon
 
 The `MobilityboxCoupon` Class contains a `MobilityboxProduct` and the information if the coupon was activated.
 
-You receive a `MobilityboxCoupon` when you initialize a `MobilityboxCouponCode` with your received `couponId` from the booking process and fetch the Coupon.
+The basic concept of creating a `MobilityboxCoupon` is to initialize `MobilityboxCouponCode` with your received `couponId` from the booking process and fetch it with `MobilityboxCouponCode.fetchCoupon`.
 
 ```swift
 import MobilityboxSDK
@@ -49,7 +47,7 @@ The `MobilityboxPassenger` class contains a json string containing a identificat
 
 Example: `"{\"identification_medium\":{\"photo_id\":{ ... }}}"`
 
-## Mobilitybox Ticket
+# Mobilitybox Ticket
 
 A `MobilityboxTicket` contains all relevant information to show a Ticket to the control personal in public transport. 
  
