@@ -4,7 +4,7 @@ The following example showing how to create a static list of Coupons in your App
 
 ```swift
 import SwiftUI
-import MobilityboxSDK
+import Mobilitybox
 
 struct CouponsView: View {
     let couponIds = ["mobilitybox-coupon-abcdef1", "mobilitybox-coupon-abcdef2", "mobilitybox-coupon-abcdef3", ...]
