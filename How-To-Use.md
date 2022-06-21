@@ -15,6 +15,38 @@ MobilityboxCouponCode(couponId: "mobilitybox-coupon-abcdef").fetchCoupon(complet
 
 ```
 
+# Mobilitybox Ticket
+
+A `MobilityboxTicket` contains all relevant information to show a Ticket to the control personal in public transport. 
+ 
+The `MobilityboxTicket` is received similar to the Coupon. To create it, you have to call the fetchTicket from a `MobilityboxTicketCode` (received in the callback after activating a Coupon).
+
+```swift
+import MobilityboxSDK
+
+var ticket: MobilityboxTicket
+
+MobilityboxTicketCode(ticketId: "mobilitybox-ticket-abcdef").fetchTicket(completion: { fetchedTicket in
+    ticket = fetchedTicket
+})
+```
+
+# Mobilitybox Passenger
+
+The `MobilityboxPassenger` class contains a json string containing a identification medium based on the identification medium schemas provided by products. (JSON Schema describing which user data is needed to activate a Coupon)
+
+Example: `"{\"identification_medium\":{\"photo_id\":{ ... }}}"`
+
+# Views 
+
+There are basic SwiftUI Views to integrate a full interaction flow from displaying a Coupon, to activating it with the identification form up to displaying a ticketing and inspect it.
+
+***
+**Note:**
+
+The Mobilitybox Ticketing Package can be used with UIKit and Storyboards by using it with a `UIHostingController`. For more details and examples check out: ... or refer to the [UIHostingController Documentation](https://developer.apple.com/documentation/swiftui/uihostingcontroller).
+***
+
 ## Mobilitybox Coupon View
 
 To show a coupon in your App there is the `MobilityboxCouponView`. It renders a coupon/ticket shaped Element, containing information like the name and the validity of the corresponding Ticket. You have to pass a Binding to a `MobilityboxCoupon` element.
@@ -22,6 +54,7 @@ To show a coupon in your App there is the `MobilityboxCouponView`. It renders a 
 ```swift
 MobilityboxCouponView(coupon: Binding<MobilityboxCoupon>){}
 ```
+
 
 ## Mobilitybox Identification View
 
@@ -39,28 +72,6 @@ You can also activate a Coupon without using the `MobilityboxIdentificationView`
 ```swift
 var coupon: MobilityboxCoupon
 coupon.activate(passenger: MobilityboxPassenger, completion: (MobilityboxTicketCode) -> Void)
-```
-
-### Mobilitybox Passenger
-
-The `MobilityboxPassenger` class contains a json string containing a identification medium based on the identification medium schemas provided by products. (JSON Schema describing which user data is needed to activate a Coupon)
-
-Example: `"{\"identification_medium\":{\"photo_id\":{ ... }}}"`
-
-# Mobilitybox Ticket
-
-A `MobilityboxTicket` contains all relevant information to show a Ticket to the control personal in public transport. 
- 
-The `MobilityboxTicket` is received similar to the Coupon. To create it, you have to call the fetchTicket from a `MobilityboxTicketCode` (received in the callback after activating a Coupon).
-
-```swift
-import MobilityboxSDK
-
-var ticket: MobilityboxTicket
-
-MobilityboxTicketCode(ticketId: "mobilitybox-ticket-abcdef").fetchTicket(completion: { fetchedTicket in
-    ticket = fetchedTicket
-})
 ```
 
 ## Mobilitybox Ticket View
