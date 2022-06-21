@@ -2,8 +2,6 @@
 
 The following example showing how to create a static list of Coupons in your App.
 
-### SwiftUI
-
 ```swift
 import SwiftUI
 import MobilityboxSDK
@@ -38,8 +36,3 @@ struct CouponsView: View {
 }
 ```
 
-### UIKit
-
-```swift
-
-```
