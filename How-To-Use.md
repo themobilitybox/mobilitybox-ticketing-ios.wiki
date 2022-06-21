@@ -7,7 +7,7 @@ The `MobilityboxAPI` Class is initialized with an `apiURL` and can be passed to 
 <br>
 
 ```swift
-import MobilityboxSDK
+import Mobilitybox
 
 let mobilityboxAPI = MobilityboxAPI(apiURL: "https://api-integration.themobilitybox.com/v2")
 ```
@@ -23,7 +23,7 @@ The `MobilityboxCoupon` Class contains a `MobilityboxProduct` and the informatio
 <br>
 
 ```swift
-import MobilityboxSDK
+import Mobilitybox
 
 let mobilityboxAPI = MobilityboxAPI(apiURL: "https://api-integration.themobilitybox.com/v2")
 var coupon: MobilityboxCoupon
@@ -63,7 +63,7 @@ A `MobilityboxTicketCode` is received in the completion callback after activatin
 <br>
 
 ```swift
-import MobilityboxSDK
+import Mobilitybox
 
 let mobilityboxAPI = MobilityboxAPI(apiURL: "https://api-integration.themobilitybox.com/v2")
 var ticket: MobilityboxTicket
