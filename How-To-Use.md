@@ -39,7 +39,8 @@ MobilityboxCouponCode(couponId: "mobilitybox-coupon-abcdef", mobilityboxAPI: mob
 ### Coupon Activation
 
 You can activate a Coupon by calling the activate function. 
-**Attention:** the `MobilityboxPassenger.identification_medium_json` has to contain user data conforming the identification medium schema of the booked product of the Coupon.
+
+>**Attention:** the `MobilityboxPassenger.identification_medium_json` has to contain user data conforming the identification medium schema of the booked product of the Coupon.
 
 `MobilityboxCouponCode.activate(passenger: MobilityboxPassenger, completion: (MobilityboxTicketCode) -> ())`
 
@@ -52,6 +53,12 @@ A `MobilityboxTicket` contains all relevant information to show a Ticket to the 
 `MobilityboxTicketCode.fetchTicket(completion: (MobilityboxTicket) -> ())`
 
 A `MobilityboxTicketCode` is received in the completion callback after activating a Coupon.
+
+> **Attention:** The ticket activation and generation is an async process. You will receive directly a `ticketId` but it could take some seconds until the ticket is available to fetch in the backend. The `fetchTicket` function tries 5 times in a 2 seconds interval to get the ticket. In some circumstances it could be that the ticket wasn't ready, so you have to call `fetchTicket` again if the completion callback wasn't called.
+
+<br> 
+
+> **Attention:** The Mobilitybox API is build in a way that a ticket only could be fetched once. So make sure to save ticket when receiving it.
 
 <br>
 
@@ -92,9 +99,7 @@ let ticketRenderEngine = MobilityboxTicketRenderEngine(mobilityboxAPI: Mobilityb
 
 There are basic SwiftUI Views to integrate a full interaction flow from displaying a Coupon, to activating it with the identification form up to displaying a ticketing and inspect it.
 
-> **Note:**
->
->The Mobilitybox Ticketing Package can be used with UIKit and Storyboards by using it with a `UIHostingController`. For more details and examples check out: ... or refer to the [UIHostingController Documentation](https://developer.apple.com/documentation/swiftui/uihostingcontroller).
+> **Note:** The Mobilitybox Ticketing Package can be used with UIKit and Storyboards by using it with a `UIHostingController`. For more details and examples check out: ... or refer to the [UIHostingController Documentation](https://developer.apple.com/documentation/swiftui/uihostingcontroller).
 
 <br>
 
