@@ -38,7 +38,8 @@ MobilityboxCouponCode(couponId: "mobilitybox-coupon-abcdef", mobilityboxAPI: mob
 
 ### Coupon Activation
 
-To activate a coupon you can call:
+You can activate a Coupon by calling the activate function. 
+**Attention:** the `MobilityboxPassenger.identification_medium_json` has to contain user data conforming the identification medium schema of the booked product of the Coupon.
 
 `MobilityboxCouponCode.activate(passenger: MobilityboxPassenger, completion: (MobilityboxTicketCode) -> ())`
 
@@ -97,6 +98,17 @@ MobilityboxCouponView(coupon: Binding<MobilityboxCoupon>){}
 
 <br>
 
+## Mobilitybox Ticket View
+
+Similar to the Coupon View you can show a Ticket with the `MobilityboxTicketView` inside of a list.
+
+<br> 
+```swift
+MobilityboxTicketView(ticket: Binding<MobilityboxTicket>){}
+```
+<br>
+
+
 ## Mobilitybox Identification View
 
 The `MobilityboxIdentificationView` shows a form where it asks for the minimal amount of user personal information needed in that region to get the ticket. Often there is a selection of multiple options. 
@@ -111,26 +123,9 @@ MobilityboxIdentificationView(coupon: MobilityboxCoupon, activateCouponCallback:
 
 <br>
 
-You can also activate a Coupon without using the `MobilityboxIdentificationView` by calling the activate function. 
-**Attention:** the `MobilityboxPassenger.identification_medium_json` has to contain user data conforming the identification medium schema of the booked product of the Coupon.
-
-<br>
-
-```swift
-var coupon: MobilityboxCoupon
-coupon.activate(passenger: MobilityboxPassenger, completion: (MobilityboxTicketCode) -> Void)
-```
-
-<br>
-
-## Mobilitybox Ticket View
-
-Similar to the Coupon View you can show a Ticket with the `MobilityboxTicketView` inside of a list.
-
 ## Mobilitybox Ticket Inspection View and Render Engine
 
 To show a Ticket you can use the `MobilityboxTicketInspectionView`. You need to pass a `MobilityboxTicket` and a `MobilityboxTicketRenderingEngine`.
-
 
 ## Navigate between different Views
 
