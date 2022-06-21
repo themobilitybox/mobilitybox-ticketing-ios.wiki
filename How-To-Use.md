@@ -76,6 +76,18 @@ Example: `"{\"identification_medium\":{\"photo_id\":{ ... }}}"`
 
 <br>
 
+## Mobilitybox Ticket Rendering Engine
+
+The `MobilityboxTicketRenderingEngine` is used to tell the `MobilityboxTicketInspectionView` how to display the ticket data. To prevent that the `MobilityboxTicketInspectionView` is initializing a new render engine every time when it's used you can create it once and pass it as reference when you use the inspection view.
+
+<br>
+
+```swift
+let ticketRenderEngine = MobilityboxTicketRenderEngine(mobilityboxAPI: MobilityboxAPI)
+```
+
+<br>
+
 # Views 
 
 There are basic SwiftUI Views to integrate a full interaction flow from displaying a Coupon, to activating it with the identification form up to displaying a ticketing and inspect it.
@@ -103,6 +115,7 @@ MobilityboxCouponView(coupon: Binding<MobilityboxCoupon>){}
 Similar to the Coupon View you can show a Ticket with the `MobilityboxTicketView` inside of a list.
 
 <br> 
+
 ```swift
 MobilityboxTicketView(ticket: Binding<MobilityboxTicket>){}
 ```
@@ -123,9 +136,17 @@ MobilityboxIdentificationView(coupon: MobilityboxCoupon, activateCouponCallback:
 
 <br>
 
-## Mobilitybox Ticket Inspection View and Render Engine
+## Mobilitybox Ticket Inspection View 
 
-To show a Ticket you can use the `MobilityboxTicketInspectionView`. You need to pass a `MobilityboxTicket` and a `MobilityboxTicketRenderingEngine`.
+To inspect a Ticket and display all information needed to show in front of ticket inspector use the `MobilityboxTicketInspectionView`. You need to pass a `MobilityboxTicket` and a `MobilityboxTicketRenderingEngine`.
+
+<br>
+
+```swift
+MobilityboxTicketInspectionView(ticket: MobilityboxTicket, renderEngine: MobilityboxTicketRenderingEngine)
+``` 
+
+<br>
 
 ## Navigate between different Views
 
