@@ -2,7 +2,7 @@
 
 ## Mobilitybox API
 
-The `MobilityboxAPI` Class is initialized with an `apiURL` and can be passed to the different other data models to ensure which Mobilitybox backend API is been used (production, integration, etc. )
+The `MobilityboxAPI` Class is initialized with an `apiURL` and can be passed to other data models to ensure which Mobilitybox backend API is been used (production, integration, etc. )
 
 <br>
 
@@ -58,7 +58,7 @@ A `MobilityboxTicketCode` is received in the completion callback after activatin
 
 <br> 
 
-> **Attention:** The Mobilitybox API is build in a way that a ticket only could be fetched once. So make sure to save ticket when receiving it.
+> **Attention:** The Mobilitybox API is build in a way that a ticket can only be fetched once. So make sure to save ticket when receiving it.
 
 <br>
 
@@ -131,7 +131,7 @@ MobilityboxTicketView(ticket: Binding<MobilityboxTicket>){}
 
 The `MobilityboxIdentificationView` shows a form where it asks for the minimal amount of user personal information needed in that region to get the ticket. Often there is a selection of multiple options. 
 
-You have to pass a `MobilityboxCoupon` and a callback function, which is called when the the activate button is pressed. After this action the coupon will be activated in the background and a `MobilityboxTicketCode` is received.
+You have to pass a `MobilityboxCoupon` and a callback function, which is called when the activate button is pressed. After this action the coupon will be activated in the background and a `MobilityboxTicketCode` is received.
 
 <br>
 
@@ -157,7 +157,7 @@ MobilityboxTicketInspectionView(ticket: MobilityboxTicket, renderEngine: Mobilit
 
 In SwiftUI you can pass a `MobilityboxNavigationLink` as additional parameter to the Mobilitybox Coupon and Ticket Views. When these are wrapped by a `NavigationView` you get navigated to the provided View. 
 
-For example rendering a Coupon and navigating to the Identnification View when clicking on it:
+For example rendering a Coupon and navigating to the Identification View when clicking on it:
 
 <br>
 
