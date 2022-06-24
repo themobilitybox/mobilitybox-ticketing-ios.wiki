@@ -12,4 +12,5 @@ Activate Coupons and display the ticket within your App.
 3. Activate the Coupon with the help of the `MobilityboxIdentificationView`.
 4. Show the generated Ticket.
 
+[Hot to Add Package](https://github.com/themobilitybox/mobilitybox-ticketing-ios/wiki/How-To-Add-Package) to your Project
 [How To Use](https://github.com/vesputi/mobilitybox-ticketing-ios/wiki/How-To-Use)
