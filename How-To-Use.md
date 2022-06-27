@@ -99,7 +99,7 @@ let ticketRenderEngine = MobilityboxTicketRenderEngine(mobilityboxAPI: Mobilityb
 
 There are basic SwiftUI Views to integrate a full interaction flow from displaying a Coupon, to activating it with the identification form up to displaying a ticketing and inspect it.
 
-> **Note:** The Mobilitybox Ticketing Package can be used with UIKit and Storyboards by using it with a `UIHostingController`. For more details and examples check out: ... or refer to the [UIHostingController Documentation](https://developer.apple.com/documentation/swiftui/uihostingcontroller).
+> **Note:** The Mobilitybox Ticketing Package can be used with UIKit and Storyboards by using it with a `UIHostingController`. For more details and examples check out: [Storyboard Example](https://github.com/themobilitybox/mobilitybox-ticketing-ios-storyboard-example.git) or refer to the [UIHostingController Documentation](https://developer.apple.com/documentation/swiftui/uihostingcontroller).
 
 <br>
 
@@ -110,7 +110,7 @@ To show a coupon in your App there is the `MobilityboxCouponView`. It renders a 
 <br>
 
 ```swift
-MobilityboxCouponView(coupon: Binding<MobilityboxCoupon>){}
+MobilityboxCouponView(coupon: Binding<MobilityboxCoupon>)
 ```
 
 <br>
@@ -122,9 +122,13 @@ Similar to the Coupon View you can show a Ticket with the `MobilityboxTicketView
 <br> 
 
 ```swift
-MobilityboxTicketView(ticket: Binding<MobilityboxTicket>){}
+MobilityboxTicketView(ticket: Binding<MobilityboxTicket>)
 ```
 <br>
+
+## Mobilitybox Card View
+
+To unify the usage of the coupon and ticket view you can use the `MobilityboxCardView`. Depending on the argument passed it renders a `MobilityboxCouponView`, `MobilityboxTicketView` or a `MobilityboxLoadingView`, which is a loading skeleton looking like the coupon and ticket view.
 
 
 ## Mobilitybox Identification View
@@ -155,17 +159,17 @@ MobilityboxTicketInspectionView(ticket: MobilityboxTicket, renderEngine: Mobilit
 
 ## Navigate between different Views
 
-In SwiftUI you can pass a `MobilityboxNavigationLink` as additional parameter to the Mobilitybox Coupon and Ticket Views. When these are wrapped by a `NavigationView` you get navigated to the provided View. 
+In SwiftUI you can use the `MobilityboxNavigationLink` as wrapper to navigate between the different views. You can pass an optional `linkType` to decide if the navigation destination should be presented modally or be pushed like the default navigation link behavior.
 
 For example rendering a Coupon and navigating to the Identification View when clicking on it:
 
 <br>
 
 ```swift
-MobilityboxCouponView(coupon: coupon){
-    MobilityboxNavigationLink {
-        MobilityboxIdentificationView(coupon: coupon, activateCouponCallback: activateCouponCallback)
-    }
+MobilityboxNavigationLink(linkType: .modal) {
+    MobilityboxCardView(coupon: $coupon)
+} navigationDestination: {
+    MobilityboxIdentificationView(coupon: $coupon, activateCouponCallback: activateCouponCallback)
 }
 ```
 
