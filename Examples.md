@@ -16,7 +16,7 @@ struct CouponsView: View {
                 List {
                     ForEach($coupons, id: \.id) { coupon in
                         VStack {
-                            MobilityboxCouponView(coupon: coupon){}
+                            MobilityboxCardView(coupon: $coupon)
                         }
                         .listRowInsets(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
                         .listRowBackground(Color.white.opacity(0.0))
