@@ -40,9 +40,9 @@ MobilityboxCouponCode(couponId: "mobilitybox-coupon-abcdef", mobilityboxAPI: mob
 
 You can activate a Coupon by calling the activate function. 
 
->**Attention:** the `MobilityboxPassenger.identification_medium_json` has to contain user data conforming the identification medium schema of the booked product of the Coupon.
+>**Attention:** the `MobilityboxIdentificationMedium.identification_medium_json` has to contain user data conforming the identification medium schema of the booked product of the Coupon.
 
-`MobilityboxCouponCode.activate(passenger: MobilityboxPassenger, completion: (MobilityboxTicketCode) -> ())`
+`MobilityboxCouponCode.activate(identificationMedium: MobilityboxIdentificationMedium, completion: (MobilityboxTicketCode) -> ())`
 
 <br>
 
@@ -75,9 +75,9 @@ MobilityboxTicketCode(ticketId: "mobilitybox-ticket-abcdef", mobilityboxAPI: mob
 
 <br>
 
-## Mobilitybox Passenger
+## Mobilitybox Identification Medium
 
-The `MobilityboxPassenger` class contains a json string containing a identification medium based on the identification medium schemas provided by products. (JSON Schema describing which user data is needed to activate a Coupon)
+The `MobilityboxIdentificationMedium` class contains a json string containing a identification medium based on the identification medium schemas provided by products. (JSON Schema describing which user data is needed to activate a Coupon)
 
 Example: `"{\"identification_medium\":{\"photo_id\":{ ... }}}"`
 
