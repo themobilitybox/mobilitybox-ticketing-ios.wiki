@@ -1,15 +1,19 @@
 # Data Models
 
-## Mobilitybox API
+## Mobilitybox
 
-The `MobilityboxAPI` Class is initialized with an `apiURL` and can be passed to other data models to ensure which Mobilitybox backend API is been used (production, integration, etc. )
+The first step is to call the `setup` method from the `Mobilitybox` class. This initializes some features used internally by the sdk. 
+You can also pass a `MobilityboxAPI.Config` to define which Mobilitybox API Backend Environment is used (f.e. production, integration, alpha etc. )
 
 <br>
 
 ```swift
 import Mobilitybox
 
-let mobilityboxAPI = MobilityboxAPI(apiURL: "https://api-integration.themobilitybox.com/v2")
+Mobilitybox.setup()
+// or: 
+Mobilitybox.setup(apiConfig: MobilityboxAPI.Config(apiURL: "https://api.themobilitybox.com/v2"))
+
 ```
 
 <br>
@@ -20,17 +24,28 @@ The `MobilityboxCoupon` Class contains a `MobilityboxProduct` and the informatio
 
 `MobilityboxCouponCode.fetchCoupon(completion: (MobilityboxCoupon) -> ())`
 
+Or optional with a failure callback:
+
+`MobilityboxCouponCode.fetchCoupon(onSuccess completion: (MobilityboxCoupon) -> (), onFailure failure: ((MobilityboxError?) -> Void)?)`
+
 <br>
 
 ```swift
 import Mobilitybox
 
-let mobilityboxAPI = MobilityboxAPI(apiURL: "https://api-integration.themobilitybox.com/v2")
 var coupon: MobilityboxCoupon
 
-MobilityboxCouponCode(couponId: "mobilitybox-coupon-abcdef", mobilityboxAPI: mobilityboxAPI).fetchCoupon(completion: { fetchedCoupon in
+// only success callback:
+MobilityboxCouponCode(couponId: "mobilitybox-coupon-abcdef").fetchCoupon { fetchedCoupon in
     coupon = fetchedCoupon
-})
+}
+
+// success and failure callback:
+MobilityboxCouponCode(couponId: "mobilitybox-coupon-abcdef").fetchCoupon { fetchedCoupon in
+    coupon = fetchedCoupon
+} onFailure: { mobilityboxError in
+    puts(mobilityboxError)
+}
 
 ```
 
@@ -52,9 +67,13 @@ A `MobilityboxTicket` contains all relevant information to show a Ticket to the 
  
 `MobilityboxTicketCode.fetchTicket(completion: (MobilityboxTicket) -> ())`
 
+Or optional with a failure callback:
+
+`MobilityboxTicketCode.fetchTicket(onSuccess completion: (MobilityboxTicket) -> (), onFailure failure: ((MobilityboxError?) -> Void)?)`
+
 A `MobilityboxTicketCode` is received in the completion callback after activating a Coupon.
 
-> **Attention:** The ticket activation and generation is an async process. You will receive directly a `ticketId` but it could take some seconds until the ticket is available to fetch in the backend. The `fetchTicket` function tries 5 times in a 2 seconds interval to get the ticket. In some circumstances it could be that the ticket wasn't ready, so you have to call `fetchTicket` again if the completion callback wasn't called.
+> **Attention:** The ticket activation and generation is an async process. You will receive directly a `ticketId` but it could take some seconds until the ticket is available to fetch in the backend. Use the failure callback of the `fetchTicket` method to check if it is a `MobilityboxError.retry_later` error. That means the ticket is not ready yet and you have to try later. We suggest a retry interval of 2 seconds in order to avoid unnecessary network requests.
 
 <br> 
 
@@ -65,12 +84,20 @@ A `MobilityboxTicketCode` is received in the completion callback after activatin
 ```swift
 import Mobilitybox
 
-let mobilityboxAPI = MobilityboxAPI(apiURL: "https://api-integration.themobilitybox.com/v2")
 var ticket: MobilityboxTicket
 
-MobilityboxTicketCode(ticketId: "mobilitybox-ticket-abcdef", mobilityboxAPI: mobilityboxAPI).fetchTicket(completion: { fetchedTicket in
+// only success callback: 
+MobilityboxTicketCode(ticketId: "mobilitybox-ticket-abcdef").fetchTicket(completion: { fetchedTicket in
     ticket = fetchedTicket
 })
+
+// or optional with a failure callback 
+MobilityboxTicketCode(ticketId: "mobilitybox-ticket-abcdef").fetchTicket { fetchedTicket in
+    ticket = fetchedTicket
+} onFailure: { mobilityboxError in
+    puts(mobilityboxError) 
+    // if mobilityboxError == .retry_later then retry fetch after a few seconds
+}
 ```
 
 <br>
@@ -83,15 +110,9 @@ Example: `"{\"identification_medium\":{\"photo_id\":{ ... }}}"`
 
 <br>
 
-## Mobilitybox Ticket Rendering Engine
+## Identification View and Mobilitybox Ticket Rendering Engine
 
-The `MobilityboxTicketRenderingEngine` is used to tell the `MobilityboxTicketInspectionView` how to display the ticket data. To prevent that the `MobilityboxTicketInspectionView` is initializing a new render engine every time when it's used you can create it once and pass it as reference when you use the inspection view.
-
-<br>
-
-```swift
-let ticketRenderEngine = MobilityboxTicketRenderEngine(mobilityboxAPI: MobilityboxAPI)
-```
+The `MobilityboxIdentificationViewEngine` and `MobilityboxTicketRenderingEngine` are used to tell the `MobilityboxIdentificationView` and `MobilityboxTicketInspectionView` how to display their content. To prevent the views from initializing an engine every time they are used, they are getting initialized when you call `Mobilitybox.setup`
 
 <br>
 
@@ -147,12 +168,12 @@ MobilityboxIdentificationView(coupon: MobilityboxCoupon, activateCouponCallback:
 
 ## Mobilitybox Ticket Inspection View 
 
-To inspect a Ticket and display all information needed to show in front of ticket inspector use the `MobilityboxTicketInspectionView`. You need to pass a `MobilityboxTicket` and a `MobilityboxTicketRenderingEngine`.
+To inspect a Ticket and display all information needed to show in front of ticket inspector use the `MobilityboxTicketInspectionView`. You need to pass a `MobilityboxTicket`.
 
 <br>
 
 ```swift
-MobilityboxTicketInspectionView(ticket: MobilityboxTicket, renderEngine: MobilityboxTicketRenderingEngine)
+MobilityboxTicketInspectionView(ticket: MobilityboxTicket)
 ``` 
 
 <br>
