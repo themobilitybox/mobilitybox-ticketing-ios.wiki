@@ -10,6 +10,10 @@ struct CouponsView: View {
     let couponIds = ["mobilitybox-coupon-abcdef1", "mobilitybox-coupon-abcdef2", "mobilitybox-coupon-abcdef3", ...]
     @State var coupons: [MobilityboxCoupon]!
 
+    init() {
+        Mobilitybox.setup(apiConfig: MobilityboxAPI.Config(apiURL: "https://api.themobilitybox.com/v2"))
+    }
+
     var body: some View {
         NavigationView {
             VStack {
