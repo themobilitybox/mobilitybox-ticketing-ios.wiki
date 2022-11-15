@@ -57,7 +57,7 @@ You can activate a Coupon by calling the activate function.
 
 >**Attention:** the `MobilityboxIdentificationMedium.identification_medium_json` has to contain user data conforming the identification medium schema of the booked product of the Coupon.
 
-`MobilityboxCouponCode.activate(identificationMedium: MobilityboxIdentificationMedium, completion: (MobilityboxTicketCode) -> ())`
+`MobilityboxCoupon.activate(identificationMedium: MobilityboxIdentificationMedium, completion: (MobilityboxTicketCode) -> ())`
 
 <br>
 
