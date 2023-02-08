@@ -5,8 +5,12 @@ The Mobilitybox Ticketing Package for iOS can be consumed via Swift Package Mana
 1. Go to the project file and select in the XCode menu File > Add Packages...
 2. Insert https://github.com/themobilitybox/mobilitybox-ticketing-ios.git as the URL, press Enter to pull in the package.
 3. Select the Package Version or Dependency Rule which you want to add and click Add Package
-3. At this point, everything should be fetched and loaded up. Select the "Mobilitybox" library and then press Add Package.
-5. Now the Mobilitybox library can be imported in your code.
+3. At this point, everything should be fetched and loaded up. Select the "Mobilitybox" package and then press Add Package.
+5. Now the Mobilitybox package can be imported in your code.
+
+```swift
+import Mobilitybox
+```
 
 <br>
 
@@ -49,6 +53,12 @@ pod install
 open YourAppName.xcworkspace
 ```
 
+6. Now the Mobilitybox package can be imported in your code.
+
+```swift
+import mobilitybox_ios_sdk
+```
+
 When already using CocoaPods dependencies
 
 1. Add the Mobilitybox Ticketing Package dependency in the targets list
@@ -64,4 +74,10 @@ end
 
 ```sh
 pod install
+```
+
+3. Now the Mobilitybox package can be imported in your code.
+
+```swift
+import mobilitybox_ios_sdk
 ```
