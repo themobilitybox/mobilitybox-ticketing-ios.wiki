@@ -7,7 +7,7 @@ Activate Coupons and display the ticket within your App.
 
 # Getting Started 
 
-1. Add the Mobilitybox iOS SDK via package manager or directly via GitHub Link to you iOS Project.
+1. Add the Mobilitybox iOS SDK via package manager, CocoaPods or directly via GitHub Link to you iOS Project.
 2. Initialize Mobilitybox with `Mobilitybox.setup()`
 3. Create and Fetch a `MobilityboxCoupon` with your `couponId` received in the API booking process.
 4. Activate the Coupon with the help of the `MobilityboxIdentificationView`.
