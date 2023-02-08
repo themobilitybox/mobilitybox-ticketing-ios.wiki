@@ -18,7 +18,7 @@ import Mobilitybox
 
 The Mobilitybox Ticketing Package for iOS can be consumed as Pod via CocoaPods Dependency Manager. 
 
-#### From scratch:
+#### From scratch
 
 1. Install CocoaPods (checkout the [CocoaPods Website](https://cocoapods.org) for a detailed description)
 
