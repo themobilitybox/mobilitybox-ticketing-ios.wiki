@@ -40,3 +40,31 @@ struct CouponsView: View {
 }
 ```
 
+# Subscription - Reactivate Ticket
+
+The following example showing how to reactivate a ticket and add the reactivated one to your list.
+When a user not using the app frequently and the subscription was reordered multiple times without reactivating the ticket, it is useful to check if the new ticket can be reactivated again.
+
+```swift
+
+var ticketList: [MobilityboxTicket] = [...] // array with a list of tickets
+
+func reactivateTicket(ticket: MobilityboxTicket, completion: (MobilityboxTicket) -> ()) {
+    ticket.reactivate { reactivatedTicketCode in
+        reactivatedTicketCode.fetchTicket { reactivatedTicket in
+            completion(reactivatedTicket)
+            reactivateTicket(ticket: reactivatedTicket, completion: completion) // try to reactivate the reactivated Ticket again
+        }
+    }
+}
+
+for ticket in ticketList {
+    reactivateTicket(ticket: ticket) { reactivatedTicket in 
+        ticketList.append(reactivatedTicket) // add new ticket into your list
+    }
+}
+
+
+
+```
+
