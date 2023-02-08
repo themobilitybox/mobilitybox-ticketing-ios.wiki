@@ -12,7 +12,7 @@ import Mobilitybox
 
 Mobilitybox.setup()
 // or: 
-Mobilitybox.setup(apiConfig: MobilityboxAPI.Config(apiURL: "https://api.themobilitybox.com/v2"))
+Mobilitybox.setup(apiConfig: MobilityboxAPI.Config(apiURL: "https://api.themobilitybox.com/v3"))
 
 ```
 
@@ -59,6 +59,8 @@ You can activate a Coupon by calling the activate function.
 
 `MobilityboxCoupon.activate(identificationMedium: MobilityboxIdentificationMedium, completion: (MobilityboxTicketCode) -> ())`
 
+Additionally you can also pass the `activationStartDateTime: Date` to specify the time when the ticket should be valid from.
+
 <br>
 
 ## Mobilitybox Ticket
@@ -100,7 +102,17 @@ MobilityboxTicketCode(ticketId: "mobilitybox-ticket-abcdef").fetchTicket { fetch
 }
 ```
 
+#### Ticket Validity
+
+With `MobilityboxTicket.validity() -> MobilityboxTicketValidity` you can check which status the ticket has.
+There are 3 states:
+* `MobilityboxTicketValidity.future`: when the ticket is validity starts in the future
+* `MobilityboxTicketValidity.valid`: when the ticket is currently valid
+* `MobilityboxTicketValidity.expired`: when the ticket is expired and not valid anymore
+
+
 <br>
+
 
 ## Mobilitybox Identification Medium
 
@@ -113,6 +125,14 @@ Example: `"{\"identification_medium\":{\"photo_id\":{ ... }}}"`
 ## Identification View and Mobilitybox Ticket Rendering Engine
 
 The `MobilityboxIdentificationViewEngine` and `MobilityboxTicketRenderingEngine` are used to tell the `MobilityboxIdentificationView` and `MobilityboxTicketInspectionView` how to display their content. To prevent the views from initializing an engine every time they are used, they are getting initialized when you call `Mobilitybox.setup`
+
+<br>
+
+## Subscriptions
+
+When the `MobilityboxCoupon` belongs to a subscribable product, the Coupon contains a `subscription: MobilityboxSubscription` attribute. The activated Ticket can then be reactivated if the subscription was reordered with the Mobilitybox API. When the reactivation is successful it will return a `MobilityboxTicketCode`, similar to the coupon activate function.
+
+`MobilityboxCouponCode.reactivate(onSuccess completion: (MobilityboxTicketCode) -> (), onFailure failure: ((MobilityboxError?) -> Void)?)`
 
 <br>
 
@@ -156,7 +176,7 @@ To unify the usage of the coupon and ticket view you can use the `MobilityboxCar
 
 The `MobilityboxIdentificationView` shows a form where it asks for the minimal amount of user personal information needed in that region to get the ticket. Often there is a selection of multiple options. 
 
-You have to pass a `MobilityboxCoupon` and a callback function, which is called when the activate button is pressed. After this action the coupon will be activated in the background and a `MobilityboxTicketCode` is received.
+You have to pass a `MobilityboxCoupon` and a callback function, which is called when the activate button is pressed. Optionally you can pass the `activationStartDateTime` which specify when the ticket should be valid from. After this action the coupon will be activated in the background and a `MobilityboxTicketCode` is received.
 
 <br>
 
