@@ -61,6 +61,10 @@ You can activate a Coupon by calling the activate function.
 
 Additionally you can also pass the `activationStartDateTime: Date` to specify the time when the ticket should be valid from.
 
+Or optionally with a failure callback: 
+
+`MobilityboxCoupon.activate(identificationMedium: MobilityboxIdentificationMedium, activationStartDateTime: Date? = nil, onSuccess completion: (MobilityboxTicketCode) -> (), onFailure failure: ((MobilityboxError?) -> Void)? = nil)
+
 <br>
 
 ## Mobilitybox Ticket
@@ -132,7 +136,7 @@ The `MobilityboxIdentificationViewEngine` and `MobilityboxTicketRenderingEngine`
 
 When the `MobilityboxCoupon` belongs to a subscribable product, the Coupon contains a `subscription: MobilityboxSubscription` attribute. The activated Ticket can then be reactivated if the subscription was reordered with the Mobilitybox API. When the reactivation is successful it will return a `MobilityboxTicketCode`, similar to the coupon activate function.
 
-`MobilityboxCouponCode.reactivate(onSuccess completion: (MobilityboxTicketCode) -> (), onFailure failure: ((MobilityboxError?) -> Void)?)`
+`MobilityboxTicket.reactivate(onSuccess completion: (MobilityboxTicketCode) -> (), onFailure failure: ((MobilityboxError?) -> Void)?)`
 
 <br>
 
