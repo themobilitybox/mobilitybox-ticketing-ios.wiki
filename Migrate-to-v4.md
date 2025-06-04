@@ -1,4 +1,4 @@
-The Mobilitybox Ticketing Library for Android v4 introduces tariff settings and tariff settings schema and implements the changes to attributes by the Mobilitybox API v4. This document summarizes the most important changes and walks you through how to upgrade an application using v3 of the Mobilitybox Ticketing iOS SDK to v4.
+The Mobilitybox Ticketing Library for iOS v4 introduces tariff settings and tariff settings schema and implements the changes to attributes by the Mobilitybox API v4. This document summarizes the most important changes and walks you through how to upgrade an application using v3 of the Mobilitybox Ticketing iOS SDK to v4.
 
 ## Setup Mobilitybox
 
